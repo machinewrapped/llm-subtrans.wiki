@@ -1,8 +1,8 @@
 Welcome to the gpt-subtrans wiki!
 
-## How to use gpt-subtrans
+# How to use gpt-subtrans
 
-The easiest and most flexible way to use **gpt-subtrans** is with the GUI, **gui-subtrans**. See the readme for installation and setup instructions.
+The easiest and most flexible way to use **gpt-subtrans** is with the GUI, [[gui-subtrans | gui]]. See the readme for installation and setup instructions.
 
 ## How does it work?
 
@@ -30,7 +30,7 @@ Paid accounts are much less restricted, though for the first 48 hours after sign
 
 For users on a paid account the limiting factor will be how long ChatGPT takes to respond, which varies considerably depending on load and the size of a request. It might still only manage a few batches a minute, but whilst batches in a scene are always processed in sequence, multiple scenes can be processed in parallel (this can currently only be done in the GUI).
 
-# Is it safe?
+## Is it safe?
 
 All subtitles need to be sent to OpenAI's servers for processing, so don't use the app to translate anything you wouldn't want to be used in future GPT training data.
 
@@ -38,7 +38,7 @@ I make absolutely no guarantees about the accuracy or suitability of the transla
 
 It's a good idea to regularly make copies of the project file when you've invested significant time or money into translating a section, as you would not be the first person to have it become irretrievably corrupted.
 
-# How can I help?
+## How can I help?
 
 Report any issues here on github and I'll do my best to investigate them. Even better, fix them yourself and create a pull request!
 
