@@ -3,7 +3,7 @@
 The most effective and efficient way to use GPT-Subtrans is with the GUI. Once installed (see readme) opening the GUI should just be a question of running the `gui-subtrans` command or shell script, depending on your platform.
 
 ## Main Window
-![GUI v0 1 6 Main Window](https://user-images.githubusercontent.com/10140676/235349510-3c7a0558-2763-4fd4-b684-5612f17d28bf.png)
+![GUI v0 1 6 Main Window with options](https://user-images.githubusercontent.com/10140676/235349880-7ac3984d-020a-4df1-b574-cfbffd9de24d.png)
 
 ### Toolbar
 The main toolbar has only a few options at the moment:
