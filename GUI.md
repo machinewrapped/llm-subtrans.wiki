@@ -14,9 +14,11 @@ The main toolbar has only a few options at the moment:
 
 3. **Start** - this will start or resume translating subtitles, processing one batch at a time until the translation is complete. When resuming translation any batches that have errors will be retried.
 
-4. **Stop** - only enabled when a translation is running, this will terminate the running jobs. It waits for the current command to complete, which can take a while.
+4. **Fast Forward** - will start or resume translating on multiple threads. This can greatly improve the translation speed, but is less stable so it should only be treated as a preview feature.
 
-5. **Quit** - bye bye.
+5. **Stop** - only enabled when a translation is running, this will terminate the running jobs. It waits for the current command to complete, which can take a while.
+
+6. **Quit** - bye bye.
 
 ### Project View
 ![GUI v0 1 6 Main Window](https://user-images.githubusercontent.com/10140676/235349503-3485c2fe-9d55-474a-92c1-5db9df7aa158.png)
