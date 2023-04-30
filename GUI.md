@@ -3,18 +3,24 @@
 The most effective and efficient way to use GPT-Subtrans is with the GUI. Once installed (see readme) opening the GUI should just be a question of running the `gui-subtrans` command or shell script, depending on your platform.
 
 ## Main Window
-![GUI v0 1 Main Window](https://user-images.githubusercontent.com/10140676/232313072-bb92020b-f5a8-4eeb-a919-6ef4c1c23a59.png)
+![GUI v0 1 6 Main Window](https://user-images.githubusercontent.com/10140676/235349510-3c7a0558-2763-4fd4-b684-5612f17d28bf.png)
 
 ### Toolbar
 The main toolbar has only a few options at the moment:
 
 1. **Load** - this will open a dialog where you can select an SRT file to translate, or a `.subtrans` project that was previously created from an SRT. A new project is created automatically if the `subtrans` file does not exist.
 
-2. **Save** - the project file and translated subtitles are updated automatically after most operations, but if there is a need to save manually you can do it with this. Holding shift will open a dialog to select a different filename for the project.
+2. **Save** - the project file and translated subtitles are updated automatically after most operations, but if there is a need to save manually you can do it with this. Holding shift will open a dialog to select a different filename for the project. Translated subtitles are always saved in the same directory as the project, with a -ChatGPT suffix on the filename.
 
-3. **Quit** - bye bye.
+3. **Start** - this will start or resume translating subtitles, processing one batch at a time until the translation is complete. When resuming translation any batches that have errors will be retried.
+
+4. **Stop** - only enabled when a translation is running, this will terminate the running jobs. It waits for the current command to complete, which can take a while.
+
+5. **Quit** - bye bye.
 
 ### Project View
+![GUI v0 1 6 Main Window](https://user-images.githubusercontent.com/10140676/235349503-3485c2fe-9d55-474a-92c1-5db9df7aa158.png)
+
 Once a project has been opened or created the central portion of the window will be populated with the views and tools that enable translation.
 
 #### Project Toolbar
@@ -32,15 +38,17 @@ The next column shows a list of scenes and batches, sorted as a tree. Selecting 
 
 Subtitles are automatically batched when an SRT file is loaded. One of the main reasons for developing the GUI was to allow more user control over the batches, though it is currently quite limited.
 
+Scenes and batches that have not been translated have a darker header colour, whilst scenes or batches that had an unrecovered error during translation will be highlighted in red.
+
 #### Subtitles view
 The left panel shows the original lines from the scene. Selecting a subtitle will automatically highlight the matching translation, if there is one.
 
 #### Selection view
-Hidden at the bottom of the view is the Selection panel, which is actually where the most useful functionality can be found - most notably the **Translate Selection** button, which is what allows the GUI to actually do any translation.
+Some of the most useful functionality is hidden at the bottom the subtitle view, with a number of options that are dynamically shown depending on the current selection. It's also the most experimental and flaky functionality, so handle with care.
 
-Selected batches or scenes can also be merged here, creating larger batches or scenes. 
+Individual scenes or batches can be translated, batches or scenes can be merged, creating larger batches or scenes. Individual lines can be merged, which can be helpful when ChatGPT insists on merging them in the translation, desynchronising subsequent lines.
 
-**Coming soon:** splitting scenes and batches, and merging or splitting individual lines.
+**Coming soon:** splitting scenes and batches.
 
 ### Log Window
 Various updates about completed or ongoing operations will be displayed here, colour coded for INFO/WARNING/ERROR messages (or the extremely verbose DEBUG, if enabled).
