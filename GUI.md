@@ -3,10 +3,10 @@
 The most effective and efficient way to use GPT-Subtrans is with the GUI. Once installed (see readme) opening the GUI should just be a question of running the `gui-subtrans` command or shell script, depending on your platform.
 
 ## Main Window
-![GUI v0 1 6 Main Window with options](https://user-images.githubusercontent.com/10140676/235349880-7ac3984d-020a-4df1-b574-cfbffd9de24d.png)
+![GUI v0 1 9 Main Window with options](https://github.com/machinewrapped/gpt-subtrans/assets/10140676/faf4204d-9566-4753-83ae-14730cde644e)
 
 ### Toolbar
-The main toolbar has only a few options at the moment:
+The main toolbar provides access to the basic functionality, which is all that's required for the most straightforward use cases:
 
 1. **Load** - this will open a dialog where you can select an SRT file to translate, or a `.subtrans` project that was previously created from an SRT. A new project is created automatically if the `subtrans` file does not exist.
 
@@ -18,7 +18,9 @@ The main toolbar has only a few options at the moment:
 
 5. **Stop** - only enabled when a translation is running, this will terminate the running jobs. It waits for the current command to complete, which can take a while.
 
-6. **Quit** - bye bye.
+6. **Settings** - check or update various settings and options for the application, e.g. for communicating with the GPT service.
+
+7. **Quit** - bye bye.
 
 ### Project View
 ![GUI v0 1 6 Main Window](https://user-images.githubusercontent.com/10140676/235349503-3485c2fe-9d55-474a-92c1-5db9df7aa158.png)
@@ -46,7 +48,7 @@ Scenes and batches that have not been translated have a darker header colour, wh
 The left panel shows the original lines from the scene. Selecting a subtitle will automatically highlight the matching translation, if there is one.
 
 #### Selection view
-Some of the most useful functionality is hidden at the bottom the subtitle view, with a number of options that are dynamically shown depending on the current selection. It's also the most experimental and flaky functionality, so handle with care.
+Some of the most useful functionality is hidden at the bottom the subtitle view, with a number of options that are dynamically shown depending on the current selection. It's also the most experimental and unreliable functionality, so handle with care.
 
 Individual scenes or batches can be translated, batches or scenes can be merged, creating larger batches or scenes. Individual lines can be merged, which can be helpful when ChatGPT insists on merging them in the translation, desynchronising subsequent lines.
 
@@ -57,3 +59,10 @@ Various updates about completed or ongoing operations will be displayed here, co
 
 ### Status Bar
 Brief messages regarding the app's most recent activity.
+
+### Settings Dialog
+![GUIOptions v0 1 9](https://github.com/machinewrapped/gpt-subtrans/assets/10140676/bfa68aee-34e9-4ff3-a535-20075f9bc77e)
+
+Settings are grouped into 4 sections: basic application-wide settings, settings for communicating with the OpenAI service, options relating to how translations are managed, and some more "expert" settings for tweaking various aspects of the program behaviour.
+
+Consult the [README](https://github.com/machinewrapped/gpt-subtrans#advanced-usage) for more information about the settings. 
