@@ -44,6 +44,10 @@ Subtitles are automatically batched when an SRT file is loaded. One of the main 
 
 Scenes and batches that have not been translated have a darker header colour, whilst scenes or batches that had an unrecovered error during translation will be highlighted in red.
 
+Double-clicking a scene or batch brings up a dialog where the summary can be set or edited. An accurate summary can greatly improve the quality of GPT's (re)translation, which feeds forward to subsequent scenes and batches.
+
+![GUI v0 2 1 Batch Editor](https://github.com/machinewrapped/gpt-subtrans/assets/10140676/abc25062-409d-45d5-a16e-5f85c3f6917c)
+
 #### Subtitles view
 The left panel shows the original lines from the scene. Selecting a subtitle will automatically highlight the matching translation, if there is one.
 
