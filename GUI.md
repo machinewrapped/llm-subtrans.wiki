@@ -51,6 +51,8 @@ Double-clicking a scene or batch brings up a dialog where the summary can be set
 #### Subtitles view
 The left panel shows the original lines from the scene. Selecting a subtitle will automatically highlight the matching translation, if there is one.
 
+Double-clicking a subtitle (either original or translated) will bring up an editor where both the original and translated line can be edited.
+
 #### Selection view
 Some of the most useful functionality is hidden at the bottom the subtitle view, with a number of options that are dynamically shown depending on the current selection. It's also the most experimental and unreliable functionality, so handle with care.
 
