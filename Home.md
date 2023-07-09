@@ -30,6 +30,23 @@ Paid accounts are much less restricted, though for the first 48 hours after sign
 
 For users on a paid account the limiting factor will be how long ChatGPT takes to respond, which varies considerably depending on load and the size of a request. It might still only manage a few batches a minute, but whilst batches in a scene are always processed in sequence, multiple scenes can be processed in parallel (this can currently only be done in the GUI).
 
+## How much does it cost?
+Cost depends on:
+* How many lines of subtitles?
+* How many batch requests?
+* Which model is used as the translator?
+
+For an average movie of up to 1,000 lines of dialogue, translation with **gpt-3.5-turbo** should cost between $0.20 and $0.50. With GPT4 the cost is approximately ten times higher.
+
+## Which model should I use?
+For most users **gpt-3.5-turbo** is the best choice, as it is fast and cheap. 
+
+The newer **gpt-3.5-turbo-16k** model is _probably_ better than the original **gpt-3.5-turbo** in most cases. The cost per token is somewhat higher than the smaller model, but it can handle much larger batches (100 lines+, as opposed to 25-30) so it can generally translate the whole file with fewer requests, without the overhead of the prompt for each request. It is therefore generally faster and cheaper, though if the source material is naturally composed of small batches it will end up costing more.
+
+In theory, having access to more lines with each translation request should enable **gpt-3.5-turbo-16k** to produce better translations, as it has more context for each line and can look ahead. In practice the difference is negligible, possibly even slightly worse - I suspect the model finds it harder to comprehend the larger quantity of information it is is presented with at the same time.
+
+**gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations of some material. In most cases the difference is likely to be minimal, so at ten times the cost it is probably better to save this model for selective retranslations when **gpt-3.5-turbo** is confused.
+
 ## Is it safe?
 
 All subtitles need to be sent to OpenAI's servers for processing, so don't use the app to translate anything you wouldn't want to be used in future GPT training data.
