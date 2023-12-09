@@ -39,11 +39,11 @@ Cost depends on:
 For an average movie of up to 1,000 lines of dialogue, translation with **gpt-3.5-turbo** should cost between $0.20 and $0.50. With GPT4 the cost is approximately ten times higher.
 
 ## Which model should I use?
-For most users **gpt-3.5-turbo** is the best choice, as it is fast and cheap. 
+For most users the **gpt-3.5-turbo-16k** model is probably the best choice, as it is fast and cheap and supports a larger batch size (around 100 lines for average movie dialogue). 
 
-The newer **gpt-3.5-turbo-16k** model is _probably_ better than the original **gpt-3.5-turbo** in most cases. The cost per token is somewhat higher than the smaller model, but it can handle much larger batches (100 lines+, as opposed to 25-30) so it can generally translate the whole file with fewer requests, without the overhead of the prompt for each request. It is therefore generally faster and cheaper, though if the source material is naturally composed of small batches it will end up costing more.
+The cost per token is somewhat higher than the smaller models, but since it can handle much larger batches it can generally translate the whole file with fewer requests, reducing the overhead of the instruction prompt sent for each request. If the source material is naturally composed of small batches it will end up costing more, and the lower per-token cost of the original **gpt-3.5-turbo** model may be more economical.
 
-In theory, having access to more lines with each translation request should enable **gpt-3.5-turbo-16k** to produce better translations, as it has more context for each line and can look ahead. In practice the difference is negligible, possibly even slightly worse - I suspect the model finds it harder to comprehend the larger quantity of information it is is presented with at the same time.
+The application also supports the **gpt-instruct** model, which is fine-tuned for following instructions rather than conversation. In theory this _could_ produce better translations, in practise the difference is hard to qualify - some lines come out better, some come out worse. Since it only supports the smaller 4k token window and has a higher per-token cost, I don't particularly recommend using it.
 
 **gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations of some material. In most cases the difference is likely to be minimal, so at ten times the cost it is probably better to save this model for selective retranslations when **gpt-3.5-turbo** is confused.
 
