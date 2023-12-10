@@ -71,6 +71,17 @@ This is the instruction given to GPT at the start of each batch. The default pro
 
 The `for movie` and `to language` tags are automatically replaced with the name and language specified for the project.
 
+## Description
+This is a per-project setting where you can provide some context about the source material to help guide the translator. If you add a description, keep it short (one or two sentences) otherwise GPT3.5 especially tends to start making up its own plot. A short description does encourage it to produce batch and scene summaries, which are useful for giving each batch context about what came before.
+
+## Characters
+In theory, providing a list of characters should help the translator track speakers and use names consistently. In practise it's very hit or miss. Improving the prompt to encourage it to reference the character list is an area for future improvement.
+
+## Substitutions
+If you have certain terms (like character names) that should have a specific translation you can add a substitution to replace specific text in either the input or the translation. 
+
+In practise you will probably need to have translated the material to know that a substitution would have been helpful, in which case you should probably just do a search and replace on the output rather than retranslate the whole thing, so this is most likely to be useful when translating multiple episodes of a series where the same substitutions will be relevant.
+
 ## What do the other options do?
 
 ### Scene threshold
@@ -82,6 +93,10 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 *gpt-3.5-turbo* : 30 lines
 *gpt-3.5-turbo-16k* : 100 lines
 *gpt-4* : 60 lines
+
+There's a trade off between batch size and number of batches when it comes to efficiency... larger batches are exponentially slower to translate, but then there are less of them. There is an overhead to send the instructions with each batch, so there is a balancing point where fewer, larger batches is more efficient. 
+
+Keep in mind that if the max is set too high for the model there is more chance of errors in the response that require a retry, which is self-defeating.
 
 ### Minimum batch size
 This is less important as batches over the maximum size are divided at the longest gap to encourage coherence, but specifying a minimum size may prevent an excessive number of small batches if the source has sections of sparse dialogue. Around 8-10 lines is probably a good balance.
