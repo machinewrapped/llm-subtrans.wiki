@@ -38,6 +38,12 @@ Cost depends on:
 
 For an average movie of up to 1,000 lines of dialogue, translation with **gpt-3.5-turbo** should cost between $0.20 and $0.50. With GPT4 the cost is approximately ten times higher.
 
+## Is it safe?
+
+All subtitles need to be sent to OpenAI's servers for processing, so don't use the app to translate anything you wouldn't want to be used in future GPT training data.
+
+I make absolutely no guarantees about the accuracy or suitability of the translations it produces, and I can't guarantee that the app won't do something catastrophically stupid with your data so please make sure you have backups or work on a copy you can afford to lose. This is not a commercial product and does not come with any sort of warranty or guarantees.
+
 ## Which model should I use?
 For most users the **gpt-3.5-turbo-16k** model is probably the best choice, as it is fast and cheap and supports a larger batch size (around 100 lines for average movie dialogue). 
 
@@ -47,13 +53,53 @@ The application also supports the **gpt-instruct** model, which is fine-tuned fo
 
 **gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations of some material. In most cases the difference is likely to be minimal, so at ten times the cost it is probably better to save this model for selective retranslations when **gpt-3.5-turbo** is confused.
 
-## Is it safe?
+## Instructions
+The instructions tell GPT what its task is and how it should approach the task. The instructions are sent as a `system` message... you've probably heard of prompt engineering - this is it. 
 
-All subtitles need to be sent to OpenAI's servers for processing, so don't use the app to translate anything you wouldn't want to be used in future GPT training data.
+Several sets of instructions are provided, but the default `instructions.txt` should work for most use cases.
 
-I make absolutely no guarantees about the accuracy or suitability of the translations it produces, and I can't guarantee that the app won't do something catastrophically stupid with your data so please make sure you have backups or (preferably) work on a copy you can afford to lose. This is not a professional product and does not come with any sort of warranties or guarantee.
+If you have specific needs or the source material has special characteristics, consider editing the instructions to guide GPT. The instructions can be edited on a per-project basis, but if you have multiple similar sets of subtitles to translate consider saving them as `instructions (something).txt` in the project root (the same location as `instructions.txt`) and they will be available to select in the new project options.
 
-It's a good idea to regularly make copies of the project file when you've invested significant time or money into translating a section, as you would not be the first person to have it become irretrievably corrupted.
+Keep in mind that LLMs work best when they have an example of how they should respond.
+
+A couple of examples of custom instructions are included, e.g. "improve quality" that can be used to fix spelling and grammatical errors without changing the language (it's important to modify the prompt as well in this case).
+
+## Prompt
+This is the instruction given to GPT at the start of each batch. The default prompt should work for most cases:
+
+- `Please translate these subtitles[ for movie][ to language].`
+
+The `for movie` and `to language` tags are automatically replaced with the name and language specified for the project.
+
+## What do the other options do?
+
+### Scene threshold
+Subtitles will be divided into scenes whenever a gap longer than this threshold is encountered, regardless of the number of lines. An appropriate threshold depends on the source material, as a rule of thumb aim for a threshold that produces around 10 scenes for a feature film as this will maximize the context available to later batches.
+
+### Maximum batch size
+It is important to set a maximum batch size that is suitable for the model. There isn't a hard answer for the maximum size as it depends on the content of the subtitles, but empirically speaking these batch sizes work well:
+
+*gpt-3.5-turbo* : 30 lines
+*gpt-3.5-turbo-16k* : 100 lines
+*gpt-4* : 60 lines
+
+### Minimum batch size
+This is less important as batches over the maximum size are divided at the longest gap to encourage coherence, but specifying a minimum size may prevent an excessive number of small batches if the source has sections of sparse dialogue. Around 8-10 lines is probably a good balance.
+
+### Allow retranslations
+GPT can be unpredictable, and sometimes returns a response that can't be processed or that fails to complete the task. Some simple validations are performed on the response, and if any of them fail the batch will be retried if this setting is enabled. It is strongly advised.
+
+### Enforce line parity
+This validates that the number of subtitles in the translation matches the number of lines in the source text. GPT has a tendency to merge lines and desync, so this check will catch that and trigger a retranslation request. When the problem is pointed out GPT can usually fix it, so it is strongly advised to enable this check.
+
+### Max characters
+Any translated line that exceeds this number of characters will cause the batch to be sent back to GPT for retranslation. There is no guarantee that the result will respect the limit though, and if the source material has a lot of long lines it could just result in a lot of pointless retries, so consider raising the value to something that suggests a total failure (e.g. 250 characters) if you see this happening in the logs a lot.
+
+### Max newlines
+More than 1 or 2 newlines generally indicates that the response was not in the correct format and multiple lines have been grouped together, so the batch will be retried. If the source material has more newlines it might be fine for the translation to follow suit though, so raise if necessary.
+
+### Max threads
+It is usually best to process a translation sequentially (the "Play" button on the toolbar) since this means a summary of the previous scene will be available to pass as context when translating the next scene. If you're in a hurry and are not too worried about translation accuracy you can process multiple scenes in parallel (the "Fast Forward" button). 3 or 4 parallel translations is usually enough, there will probably be one or two long scenes that are the bottleneck and one or two extra threads will be able to finish the rest before they are completed.
 
 ## How can I help?
 
