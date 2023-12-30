@@ -45,20 +45,22 @@ All subtitles need to be sent to OpenAI's servers for processing, so don't use t
 I make absolutely no guarantees about the accuracy or suitability of the translations it produces, and I can't guarantee that the app won't do something catastrophically stupid with your data so please make sure you have backups or work on a copy you can afford to lose. This is not a commercial product and does not come with any sort of warranty or guarantees.
 
 ## Which model should I use?
-For most users the **gpt-3.5-turbo-16k** model is probably the best choice, as it is fast and cheap and supports a larger batch size (around 100 lines for average movie dialogue). 
+For most users the **gpt-3.5-turbo-16k** model is probably the best choice, as it is fast and cheap and supports a larger batch size (around 100 lines for average movie dialogue).
 
 The cost per token is somewhat higher than the smaller models, but since it can handle much larger batches it can generally translate the whole file with fewer requests, reducing the overhead of the instruction prompt sent for each request. If the source material is naturally composed of small batches it will end up costing more, and the lower per-token cost of the original **gpt-3.5-turbo** model may be more economical.
 
-The application also supports the **gpt-instruct** model, which is fine-tuned for following instructions rather than conversation. In theory this _could_ produce better translations, in practise the difference is hard to qualify - some lines come out better, some come out worse. Since it only supports the smaller 4k token window and has a higher per-token cost, I don't particularly recommend using it.
+I have noticed a regression in recent gpt3.5 models though, with the chance of lines being missing or merged in the translation being significantly larger with larger batch sizes, which may tip the balance in favour of the base **3.5-turbo** or **turbo-instruct** models with smaller batches.
 
-**gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations of some material. In most cases the difference is likely to be minimal, so at ten times the cost it is probably better to save this model for selective retranslations when **gpt-3.5-turbo** is confused.
+The **gpt-instruct** models are fine-tuned for following instructions rather than conversation. In theory this _could_ produce better translations, but in practice the difference is mixed - some lines come out better, some come out worse. Since it only supports the smaller 4k token window and has a higher per-token cost, I don't particularly recommend it as a default, but it might be worth experimenting to see if it is a good option for you.
+
+**gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations of some material. In most cases the difference is likely to be minimal, so at ten times the cost it is probably better to save this model for selective retranslations when **gpt-3.5** has not done a good enough job.
 
 ## Instructions
-The instructions tell GPT what its task is and how it should approach the task. The instructions are sent as a `system` message... you've probably heard of prompt engineering - this is it. 
+The instructions tell the AI what its task is and how it should approach the task. The instructions are sent as a `system` message... you've probably heard of prompt engineering - this is where it happens. 
 
 Several sets of instructions are provided, but the default `instructions.txt` should work for most use cases.
 
-If you have specific needs or the source material has special characteristics, consider editing the instructions to guide GPT. The instructions can be edited on a per-project basis, but if you have multiple similar sets of subtitles to translate consider saving them as `instructions (something).txt` in the project root (the same location as `instructions.txt`) and they will be available to select in the new project options.
+If you have specific needs or the source material has special characteristics, consider editing the instructions to guide the model. The instructions can be edited on a per-project basis, but if you have multiple similar subtitles to translate consider saving them as `instructions (something).txt` in the same location as `instructions.txt`, they will then become available to select in the project options or global settings.
 
 Keep in mind that LLMs work best when they have an example of how they should respond.
 
@@ -74,13 +76,13 @@ The `for movie` and `to language` tags are automatically replaced with the name 
 ## Description
 This is a per-project setting where you can provide some context about the source material to help guide the translator. If you add a description, keep it short (one or two sentences) otherwise GPT3.5 especially tends to start making up its own plot. A short description does encourage it to produce batch and scene summaries, which are useful for giving each batch context about what came before.
 
-## Characters
-In theory, providing a list of characters should help the translator track speakers and use names consistently. In practise it's very hit or miss. Improving the prompt to encourage it to reference the character list is an area for future improvement.
+## Names
+In theory, providing a list of names should help the translator use names consistently in the translation. In practice, `gpt-3.5` is not really smart enough to understand when the names should be used, though this is one area where the `turbo-instruct` model shows noticeably better performance. `gpt-4` is, predictably, better still and most likely to use the provided names as given.
 
 ## Substitutions
 If you have certain terms (like character names) that should have a specific translation you can add a substitution to replace specific text in either the input or the translation. 
 
-In practise you will probably need to have translated the material to know that a substitution would have been helpful, in which case you should probably just do a search and replace on the output rather than retranslate the whole thing, so this is most likely to be useful when translating multiple episodes of a series where the same substitutions will be relevant.
+In practice you will probably need to have translated the material to know that a substitution would have been helpful, in which case you should probably just do a search and replace on the output rather than retranslate the whole thing, so this is most likely to be useful when translating multiple episodes of a series where the same substitutions will be relevant.
 
 ## What do the other options do?
 
@@ -96,7 +98,7 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 
 There's a trade off between batch size and number of batches when it comes to efficiency... larger batches are exponentially slower to translate, but then there are less of them. There is an overhead to send the instructions with each batch, so there is a balancing point where fewer, larger batches is more efficient. 
 
-Keep in mind that if the max is set too high for the model there is more chance of errors in the response that require a retry, which is self-defeating.
+Keep in mind that if the max is set too high for the model there is more chance of errors in the response that require a retry, which is self-defeating. 
 
 ### Minimum batch size
 This is less important as batches over the maximum size are divided at the longest gap to encourage coherence, but specifying a minimum size may prevent an excessive number of small batches if the source has sections of sparse dialogue. Around 8-10 lines is probably a good balance.
