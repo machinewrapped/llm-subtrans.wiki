@@ -95,10 +95,12 @@ Subtitles will be divided into scenes whenever a gap longer than this threshold 
 ### Maximum batch size
 It is important to set a maximum batch size that is suitable for the model. There isn't a hard answer for the maximum size as it depends on the content of the subtitles, but empirically speaking these batch sizes work well:
 
-*gpt-3.5-turbo* : 30 lines
-*gpt-3.5-turbo-16k* : 80-100 lines
-*gpt-3.5-turbo-0125*: 65 lines (this is actually a 16K model, but I have found the chance of desyncs is much higher with larger batch sizes)
-*gpt-4* : 60-80 lines
+* gpt-3.5-turbo : 30 lines 
+* gpt-3.5-turbo-16k : 60-120 lines (larger batches are much more likely to have desyncs)
+* gpt-3.5-turbo-0125: 60-80 lines (this is a 16K model, but the chance of desyncs is much higher with larger batch sizes) 
+* gpt-4 : 60-70 lines (despite the large context size this model is limited to 4K output tokens)
+* gpt-4-turbo : currently unknown, please share your findings!
+* gemini 1.0 pro : 60-80 lines (the main limit is the likelihood of errors in larger batches)
 
 Keep in mind that if the max is set too high for the model there is more chance of errors in the response that require a retry, which is self-defeating. 
 
