@@ -49,7 +49,9 @@ All subtitles need to be sent to the translation provider's servers for processi
 I can make no guarantees about the accuracy or suitability of the translations produced, and I can't guarantee that the app won't do something catastrophically stupid with your data so please make sure you have backups. This is not a commercial product and does not come with any sort of warranty or guarantees.
 
 ## Which provider should I use?
-Currently the only provider supported by the app is OpenAI, so use that.
+The app was developed to interface with OpenAI GPT models, so that is the most tested provider by a long way and is a sensible default choice.
+
+Support for Google Gemini is new, and since the Gemini API is only available in certain regions (https://ai.google.dev/available_regions) it will not be an option for all users. Initial testing is very promising though, suggesting that Gemini 1.0 Pro is perhaps a little better than the latest GPT 3.5 model when it comes to subtitle translation, and is basically free to use for this purpose (https://ai.google.dev/pricing).
 
 ## Which model should I use?
 For most users the **gpt-3.5-turbo-0125** model is probably the best choice as of writing, as it is fast and cheap and supports a larger batch size (around 100 lines for average movie dialogue).
@@ -57,6 +59,8 @@ For most users the **gpt-3.5-turbo-0125** model is probably the best choice as o
 The **gpt-instruct** models are fine-tuned for following instructions rather than conversation. In theory this _can_ produce better translations, but in practice the difference is mixed - some lines come out better, some come out worse. It is better at e.g. using the provided names consistently Since it only supports a smaller 4k token window and has a higher per-token cost, I don't recommend it as a default, but it might be worth experimenting to see if it is a good option for you.
 
 **gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations for some material, and it is much better at following specific instructions. In most cases the difference is likely to be small though, and not always positive, so at ten times the cost it is probably better to save this option for selective retranslation when a cheaper, faster model has not done a good enough job.
+
+For Google Gemini only Gemini 1.0 Pro is available via the API at the moment, so there isn't much of a choice to be made, though you can join a waiting list for access to the new Gemini 1.5 model.
 
 ## Instructions
 The instructions tell the AI what its task is and how it should approach the task. The instructions are sent as a `system` message. You've probably heard of prompt engineering - this is where it happens. 
@@ -100,7 +104,7 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-3.5-turbo-0125: 60-80 lines (this is a 16K model, but the chance of desyncs is much higher with larger batch sizes) 
 * gpt-4 : 60-70 lines (despite the large context size this model is limited to 4K output tokens)
 * gpt-4-turbo : currently unknown, please share your findings!
-* gemini 1.0 pro : 60-80 lines (the main limit is the likelihood of errors in larger batches)
+* gemini 1.0 pro : roughly 60 lines
 
 Keep in mind that if the max is set too high for the model there is more chance of errors in the response that require a retry, which is self-defeating. 
 
