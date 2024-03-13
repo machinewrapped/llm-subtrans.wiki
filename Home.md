@@ -78,7 +78,9 @@ This is the instruction given as the user at the start of each batch. The defaul
 
 - `Please translate these subtitles[ for movie][ to language].`
 
-The `for movie` and `to language` tags are automatically replaced with the name and target language specified for the project.
+The `for movie` and `to language` tags are automatically replaced with the name and target language specified for the project. Settings will also be replaced with their value, e.g. you may want to prompt the model in the target language to focus it:
+
+- `Per favore, traduci questi sottotitoli per [movie_name] in [target_language]`
 
 ## Description
 This is a per-project setting where you can provide some context about the source material to help guide the translator. If you add a synopsis, keep it short (one or two sentences) otherwise the AI can start using it to make up its own plot rather than following the dialog. A short description does encourage it to produce batch and scene summaries, which are useful for giving each batch context about what came before, and it may help to indicate things like that the film is a comedy.
