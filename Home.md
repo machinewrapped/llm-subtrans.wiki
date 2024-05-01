@@ -12,11 +12,11 @@ It then attempts to extract the translated lines from the response and map them 
 
 Each batch is treated as a new conversation, with some details condensed from preceding batches to try to help the AI understand the context of the lines it is translating. Additional context for the translation can be provided via project options, e.g. a short synopsis of the film and names of major characters.
 
-Requests are constructed from the file `instructions.txt` (unless overridden), and have been tweaked to minimise the chances of the AI desyncing or going off the rails and inventing its own plot. The prompts used for the translation are quite rigid, using an xml-like syntax that helps the AI understand the request and provide a structured response.
+Requests are constructed from the file `instructions.txt` (unless overridden), and have been tweaked to minimise the chances of the AI desyncing or going off the rails and inventing its own plot. The prompts use an xml-like syntax that helps the AI understand the request and provide a structured response.
 
 ## How good is it?
 
-Modern LLMs like ChatGPT are able to follow context across a scene, which marks a significant advance over earlier machine-translation tools. However, it has not actually watched the film so the result is still likely to fall short of what a human translator would produce. The intention is not to replace translators but to open up accessibility to films and shows that have been denied a professional translation. The goal is a translation that is good enough to allow you to follow the film, but it is likely that manual corrections will be needed if you want to share the translation more widely.
+Modern LLMs like ChatGPT are able to follow context across a scene, which marks a significant advance over earlier machine-translation tools. However, it has not actually watched the film so the result is still likely to fall short of what a human translator would produce. The intention is not to replace translators but to open up accessibility to content that is unlikely to receive a professional translation. The goal is a translation that is good enough to follow the dialogue, but corrections will usually be needed if you intend to share the translation more widely.
 
 Since the AI does not actually watch the video it is wholly reliant on the quality of the source subtitles, and will still make mistakes such as misunderstanding who is speaking a particular line, or misinterpret a remark that needs visual context to be understood.
 
@@ -26,7 +26,7 @@ I recommend passing the output through [Subtitle Edit](https://www.nikse.dk/subt
 
 The answer is definitely "it depends". Firstly, if you are using a free OpenAI trial account then requests are severely restricted (three per minute at the time of writing). Each batch of subtitles is one request, as are any retranslations or retries, so it can take multiple hours to translate a full movie.
 
-Paid OpenAI accounts are much less restricted, though for the first 48 hours after signing up the rate limit is still somewhat restricted (after that there is still a limit, but you are very unlikely to hit it with gpt-subtrans).
+Paid OpenAI accounts are much less restricted, though for the first 48 hours after signing up the rate limit is still somewhat restricted (after that there is still a limit, but you are very unlikely to hit it with gpt-subtrans). Gemini runs at a similar speed and has generous rate limits for the 1.0 model that are unlikely to be reached with translation requests. Claude Haiku runs fast but can hit API rate limits quickly.
 
 The translation time can vary considerably depending on the size of a request. Requests to translate larger batches take exponentially longer to process, but fewer requests are required to process an entire file so there is a "sweet spot" but no easy way to predict what it is. Additionally, larger batches are more likely to encounter errors that require the request to be tried again, obviously at least doubling the processing time. Experimenting with different batch sizes is encouraged to find settings that work well for your use case.
 
@@ -40,7 +40,7 @@ Cost depends on:
 * How many batch requests?
 * How many retries are needed?
 
-For an average movie of up to 1,000 lines of dialogue, translation with **gpt-3.5-turbo-0125** should cost between $0.10 and $0.50. With GPT4 the cost is approximately ten times higher.
+Translating an average movie of up to 1,000 lines of dialogue with **gpt-3.5-turbo** this should cost between $0.10 and $0.50. With GPT4 the cost is approximately ten times higher. **Gemini 1.0 Pro** is free up until a request rate that is very unlikely to be reached with personal use. **Anthropic Claude** models are priced per million tokens, which should be enough to translate several movies. The Haiku model has similar costs to **gpt-3.5-turbo**.
 
 ## Is it safe?
 
@@ -51,16 +51,20 @@ I can make no guarantees about the accuracy or suitability of the translations p
 ## Which provider should I use?
 The app was developed to interface with OpenAI GPT models, so that is the most tested provider by a long way and is a sensible default choice.
 
-Support for Google Gemini is new, and since the Gemini API is only available in certain regions (https://ai.google.dev/available_regions) it will not be an option for all users. Initial testing is very promising though, suggesting that Gemini 1.0 Pro is perhaps a little better than the latest GPT 3.5 model when it comes to subtitle translation, and is basically free to use for this purpose (https://ai.google.dev/pricing).
+The Google Gemini API is only available in certain regions (https://ai.google.dev/available_regions) so it will not be an option for all users, but it tends to produce the best translations and handles poor quality source material well (e.g. subtitles transcribed with Whisper). Additionally the 1.0 Pro model is basically free to use for personal use (https://ai.google.dev/pricing), so it is a very good option if it is available. It produces more errors (malformed responses) than GPT though.
+
+**Anthropic Claude Haiku** produces similar translations to **Gemini 1.0 Pro** but with more errors and higher costs, so it is perhaps a good option if Gemini is unavailable in your region and/or you don't want to use GPT.
 
 ## Which model should I use?
-For most users the **gpt-3.5-turbo-0125** model is probably the best choice as of writing, as it is fast and cheap and supports a larger batch size (around 100 lines for average movie dialogue).
+For **Open AI** the **gpt-3.5-turbo** model is probably the best choice as of writing, as it is fast and cheap and supports a large batch size (around 80-100 lines for average movie dialogue).
 
-The **gpt-instruct** models are fine-tuned for following instructions rather than conversation. In theory this _can_ produce better translations, but in practice the difference is mixed - some lines come out better, some come out worse. It is better at e.g. using the provided names consistently Since it only supports a smaller 4k token window and has a higher per-token cost, I don't recommend it as a default, but it might be worth experimenting to see if it is a good option for you.
+The **gpt-instruct** models are fine-tuned for following instructions rather than conversation. In theory this _can_ produce better translations, but in practice the difference is mixed - some lines come out better, some come out worse. It is better at using provided names consistently. Since it has a smaller token limit and higher per-token cost, I don't recommend it as a default.
 
 **gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations for some material, and it is much better at following specific instructions. In most cases the difference is likely to be small though, and not always positive, so at ten times the cost it is probably better to save this option for selective retranslation when a cheaper, faster model has not done a good enough job.
 
-For Google Gemini only Gemini 1.0 Pro is available via the API at the moment, so there isn't much of a choice to be made, though you can join a waiting list for access to the new Gemini 1.5 model.
+For **Google Gemini** the **Gemini 1.0 Pro** model provides very good results at low to zero costs, so it's not clear that there is a good reason to use **Gemini 1.5 Pro** with its much lower rate limits. It has only recently been available via the API, so perhaps reasons will be discovered.
+
+For **Anthropic Claude** the **Haiku** model does a fairly good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
 
 ## Instructions
 The instructions tell the AI what its task is and how it should approach the task. The instructions are sent as a `system` message. You've probably heard of prompt engineering - this is where it happens. 
@@ -106,9 +110,10 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-3.5-turbo-0125: 60-80 lines (this is a 16K model, but the chance of desyncs is much higher with larger batch sizes) 
 * gpt-4 : 60-70 lines (despite the large context size this model is limited to 4K output tokens)
 * gpt-4-turbo : currently unknown, please share your findings!
-* gemini 1.0 pro : roughly 60 lines
+* gemini 1.0 pro : 40-50 lines
+* claude haiku : currently unknown, please share your findings!
 
-Keep in mind that if the max is set too high for the model there is more chance of errors in the response that require a retry, which is self-defeating. 
+Keep in mind that if batches are too large for the model there is a higher chance of errors that require a retry, which is self-defeating. 
 
 ### Minimum batch size
 This is less important as batches over the maximum size are divided at the longest gap to encourage coherence, but specifying a minimum size may prevent an excessive number of small batches if the source has sections of sparse dialogue. Around 8-10 lines is probably a good balance.
