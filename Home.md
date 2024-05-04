@@ -40,7 +40,7 @@ Cost depends on:
 * How many batch requests?
 * How many retries are needed?
 
-Translating an average movie of up to 1,000 lines of dialogue with **gpt-3.5-turbo** this should cost between $0.10 and $0.50. With GPT4 the cost is approximately ten times higher. **Gemini 1.0 Pro** is free up until a request rate that is very unlikely to be reached with personal use. **Anthropic Claude** models are priced per million tokens, which should be enough to translate several movies. The Haiku model has similar costs to **gpt-3.5-turbo**.
+Translating an average movie of up to 1,000 lines of dialogue with **gpt-3.5-turbo** this should cost between $0.10 and $0.50. With GPT4 the cost is approximately ten times higher. **Gemini 1.0 Pro** is free up until a request rate that is very unlikely to be reached with personal use. **Anthropic Claude** models are priced per million tokens, which should be enough to translate several movies - keep in mind that translation produces a lot of Output Tokens, which are more expensive than prompt tokens. The Haiku model has similar costs to **gpt-3.5-turbo**.
 
 ## Is it safe?
 
@@ -53,7 +53,7 @@ The app was developed to interface with OpenAI GPT models, so that is the most t
 
 The Google Gemini API is only available in certain regions (https://ai.google.dev/available_regions) so it will not be an option for all users, but it tends to produce the best translations and handles poor quality source material well (e.g. subtitles transcribed with Whisper). Additionally the 1.0 Pro model is basically free to use for personal use (https://ai.google.dev/pricing), so it is a very good option if it is available. It produces more errors (malformed responses) than GPT though.
 
-**Anthropic Claude Haiku** produces similar translations to **Gemini 1.0 Pro** but with more errors and higher costs, so it is perhaps a good option if Gemini is unavailable in your region and/or you don't want to use GPT.
+**Anthropic Claude Haiku** produces similar translations to **Gemini 1.0 Pro** but with more errors and higher costs, but it is perhaps a good option if Gemini is unavailable in your region and/or you don't want to use GPT.
 
 ## Which model should I use?
 For **Open AI** the **gpt-3.5-turbo** model is probably the best choice as of writing, as it is fast and cheap and supports a large batch size (around 80-100 lines for average movie dialogue).
