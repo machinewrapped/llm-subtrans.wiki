@@ -26,7 +26,7 @@ I recommend passing the output through [Subtitle Edit](https://www.nikse.dk/subt
 
 The answer is definitely "it depends". Firstly, if you are using a free OpenAI trial account then requests are severely restricted (three per minute at the time of writing). Each batch of subtitles is one request, as are any retranslations or retries, so it can take multiple hours to translate a full movie.
 
-Paid OpenAI accounts are much less restricted, though for the first 48 hours after signing up the rate limit is still somewhat restricted (after that there is still a limit, but you are very unlikely to hit it with gpt-subtrans). Gemini runs at a similar speed and has generous rate limits for the 1.0 model that are unlikely to be reached with translation requests. Claude Haiku runs fast but can hit API rate limits quickly.
+Paid OpenAI accounts are much less restricted, though for the first 48 hours after signing up the rate limit is still somewhat restricted (after that there is still a limit, but you are very unlikely to hit it with gpt-subtrans). Gemini runs at a similar speed, but you may want to set a rate limit to remain in the free tier (currently 15 requests per minute). Claude Haiku runs fast but can hit API rate limits quickly.
 
 The translation time can vary considerably depending on the size of a request. Requests to translate larger batches take exponentially longer to process, but fewer requests are required to process an entire file so there is a "sweet spot" but no easy way to predict what it is. Additionally, larger batches are more likely to encounter errors that require the request to be tried again, obviously at least doubling the processing time. Experimenting with different batch sizes is encouraged to find settings that work well for your use case.
 
@@ -40,7 +40,7 @@ Cost depends on:
 * How many batch requests?
 * How many retries are needed?
 
-Translating an average movie of up to 1,000 lines of dialogue with **gpt-3.5-turbo** this should cost between $0.10 and $0.50. With GPT4 the cost is approximately ten times higher. **Gemini 1.0 Pro** is free up until a request rate that is very unlikely to be reached with personal use. **Anthropic Claude** models are priced per million tokens, which should be enough to translate several movies - keep in mind that translation produces a lot of Output Tokens, which are more expensive than prompt tokens. The Haiku model has similar costs to **gpt-3.5-turbo**.
+Translating an average movie of up to 1,000 lines of dialogue with **gpt-3.5-turbo** this should cost between $0.10 and $0.50. With GPT4 the cost is approximately ten times higher. **Gemini 1.0 Pro** is free up until a certain request rate that used to be a lot more generous but is currently 15 requests per minute, or 2 RPM for **Gemini 1.5 Pro**. **Anthropic Claude** models are priced per million tokens, which should be enough to translate several movies - keep in mind that translation produces a lot of Output Tokens, which are more expensive than prompt tokens. The Haiku model has similar costs to **gpt-3.5-turbo**.
 
 ## Is it safe?
 
@@ -51,20 +51,22 @@ I can make no guarantees about the accuracy or suitability of the translations p
 ## Which provider should I use?
 The app was developed to interface with OpenAI GPT models, so that is the most tested provider by a long way and is a sensible default choice.
 
-The Google Gemini API is only available in certain regions (https://ai.google.dev/available_regions) so it will not be an option for all users, but it tends to produce the best translations and handles poor quality source material well (e.g. subtitles transcribed with Whisper). Additionally the 1.0 Pro model is basically free to use for personal use (https://ai.google.dev/pricing), so it is a very good option if it is available. It produces more errors (malformed responses) than GPT though.
+The Google Gemini API has expanded to most geographic regions but **please note that there is no free usage tier in the EU**. It tends to produce the best translations (possibly beaten by GPT4-o) and handles poor quality source material well (e.g. subtitles transcribed with Whisper) so it is a good option, though it quite often produces translations with errors that prevent parsing. With the lower free usage levels it is a less attractive option than it once was.
 
 **Anthropic Claude Haiku** produces similar translations to **Gemini 1.0 Pro** but with more errors and higher costs, but it is perhaps a good option if Gemini is unavailable in your region and/or you don't want to use GPT.
 
 ## Which model should I use?
 For **Open AI** the **gpt-3.5-turbo** model is probably the best choice as of writing, as it is fast and cheap and supports a large batch size (around 80-100 lines for average movie dialogue).
 
-The **gpt-instruct** models are fine-tuned for following instructions rather than conversation. In theory this _can_ produce better translations, but in practice the difference is mixed - some lines come out better, some come out worse. It is better at using provided names consistently. Since it has a smaller token limit and higher per-token cost, I don't recommend it as a default.
+The **gpt-instruct** models are fine-tuned for following instructions rather than conversation. In theory this _can_ produce better translations, but in practice the difference is mixed - some lines come out better, some worse. It is better at using provided names consistently. Since it has a smaller token limit and higher per-token cost, I don't recommend it as a default.
 
 **gpt-4** is better at understanding and summarizing content and has a better grasp of nuance and tone, so it may produce better translations for some material, and it is much better at following specific instructions. In most cases the difference is likely to be small though, and not always positive, so at ten times the cost it is probably better to save this option for selective retranslation when a cheaper, faster model has not done a good enough job.
 
-For **Google Gemini** the **Gemini 1.0 Pro** model provides very good results at low to zero costs, so it's not clear that there is a good reason to use **Gemini 1.5 Pro** with its much lower rate limits. It has only recently been available via the API, so perhaps reasons will be discovered.
+The new **gpt-4o** model looks very promising, with excellent multilingual benchmark scores and lower costs than previous GPT-4 models, and is likely to be the new best choice for some language pairs.
 
-For **Anthropic Claude** the **Haiku** model does a fairly good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
+For **Google Gemini** the **Gemini 1.0 Pro** model provides very good results at low cost so it is not clear that there is a good reason to use **Gemini 1.5 Pro** with its much lower rate limits and higher costs.
+
+For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
 
 ## Instructions
 The instructions tell the AI what its task is and how it should approach the task. The instructions are sent as a `system` message. You've probably heard of prompt engineering - this is where it happens. 
@@ -110,6 +112,7 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-3.5-turbo-0125: 60-80 lines (this is a 16K model, but the chance of desyncs is much higher with larger batch sizes) 
 * gpt-4 : 60-70 lines (despite the large context size this model is limited to 4K output tokens)
 * gpt-4-turbo : currently unknown, please share your findings!
+* gpt-4o : currently unknown but it can definitely handle large batches 
 * gemini 1.0 pro : 40-50 lines
 * claude haiku : currently unknown, please share your findings!
 
