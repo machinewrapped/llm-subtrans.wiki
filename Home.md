@@ -112,7 +112,7 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-3.5-turbo-0125: 60-80 lines (this is a 16K model, but the chance of desyncs is much higher with larger batch sizes) 
 * gpt-4 : 60-70 lines (despite the large context size this model is limited to 4K output tokens)
 * gpt-4-turbo : currently unknown, please share your findings!
-* gpt-4o : currently unknown but it can definitely handle large batches 
+* gpt-4o : 100+ (upper limit unknown)
 * gemini 1.0 pro : 40-50 lines
 * claude haiku : currently unknown, please share your findings!
 
