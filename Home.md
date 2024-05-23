@@ -64,7 +64,7 @@ The **gpt-instruct** models are fine-tuned for following instructions rather tha
 
 The new **gpt-4o** model looks very promising, with excellent multilingual benchmark scores and lower costs than previous GPT-4 models, and is likely to be the new best choice for some language pairs.
 
-For **Google Gemini** the **Gemini 1.0 Pro** model provides very good results at low cost so it is not clear that there is a good reason to use **Gemini 1.5 Pro** with its much lower rate limits and higher costs.
+For **Google Gemini** the **Gemini 1.0 Pro** model provides very good results at low cost so it is not clear that there is a good reason to use **Gemini 1.5 Pro** with its much lower rate limits and higher costs. However, the new **Gemini 1.5 Flash** model seems very promising - it costs less than 1.0 Pro and handles larger batches easily, and seems good at following instructions. It's also very fast (set a rate limit if you want to stay in the free use tier).
 
 For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
 
