@@ -112,7 +112,7 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-4-turbo : currently unknown, please share your findings!
 * gpt-4o : 100+ lines (upper limit unknown)
 * gemini 1.0 pro : 50-60 lines
-* gemini 1.5 flash: 75+ lines (upper limit unknown)
+* gemini 1.5 flash: 90+ lines (upper limit unknown)
 * claude haiku : currently unknown, please share your findings!
 
 Keep in mind that if batches are too large for the model there is a higher chance of errors that require a retry, which is self-defeating. 
