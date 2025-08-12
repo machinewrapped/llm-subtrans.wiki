@@ -28,7 +28,7 @@ The answer is definitely "it depends". Firstly, if you are using a free trial ac
 
 Paid OpenAI accounts are much less restricted, though for the first 48 hours after signing up the rate limit is still somewhat restricted (after that there is still a limit, but you are very unlikely to hit it with gpt-subtrans). 
 
-Gemini 2.0 Flash runs blindingly fast, and can translate an entire movie in a minute or less. You may want to set a rate limit to remain in the free tier.
+Gemini 2.x Flash runs blindingly fast, and can translate an entire movie in a minute or less. You may want to set a rate limit to remain in the free tier.
 
 Claude Haiku runs fast but can hit API rate limits quickly.
 
@@ -44,7 +44,7 @@ Cost depends on:
 * How many batch requests?
 * How many retries are needed?
 
-Gemini 2.0 Flash is very cheap, potentially completely free. DeepSeek is extremely cheap, possibly costing under $0.01 for a movie, or up to $0.10 using **deepseek-reasoner**
+Gemini 2.5 Flash is very cheap, potentially completely free. DeepSeek is extremely cheap, possibly costing under $0.01 for a movie, or up to $0.10 using **deepseek-reasoner**
 
 Translating an average movie of up to 1,000 lines of dialogue with **gpt-4o** normally costs less than $0.20. **gpt-4o-mini** is even cheaper.
 
@@ -59,11 +59,11 @@ I can make no guarantees about the accuracy or suitability of the translations p
 ## Which provider should I use?
 The app was developed to interface with OpenAI's GPT models, so that is the most tested provider and is a good default choice.
 
-However Google's Gemini 2.0 Flash tends to produce the best translations in my experience, and handles poor quality source material well (e.g. subtitles transcribed with Whisper). Given the high speed and low cost, it is my default choice.
+However Google's Gemini 2.x Flash tends to produce the best translations in my experience, and handles poor quality source material well (e.g. subtitles transcribed with Whisper). Given the high speed and low cost, it is my default choice.
 
 **DeepSeek** is especially good with Chinese-English translations (it seems to understand more idioms), and **deepseek-reasoner** is currently unique in returning the thought process about how to translate the text (though this is more entertaining than useful).
 
-**Anthropic Claude Haiku** is a reasonable option if you have API credits for it, but it is outflanked by Gemini 2.0 Flash on price, speed and quality.
+**Anthropic Claude Haiku** is a reasonable option if you have API credits for it, but it is outflanked by Gemini 2.x Flash on price, speed and quality.
 
 **Mistral AI** doesn't have any obvious advantages in my tests.
 
@@ -72,9 +72,13 @@ However Google's Gemini 2.0 Flash tends to produce the best translations in my e
 ## Which model should I use?
 **Google Gemini** is probably the best option for most users - the **Gemini 2.5 Flash** model provides very good results at high speed and low cost, and can handle very large batch sizes (150 lines or more). Models listed as Preview are often completely free to use (there doesn't appear to be an official policy on that though). Given that 2.5 Flash does so well it is not clear there is any reason to use any of the larger or older Gemini models.
 
-For **Open AI** the **gpt-5-mini** model is probably the best current choice as of writing. It is is smart enough to handle context and instructions well (e.g. using provided names consistently), is good with a lot of languages and supports large batches size (100+ lines for average movie dialogue). The full size **gpt-5** model is very slow, which probably means it wastes a lot of tokens over-thinking and will be expensive. **gpt-5-nano** should be **avoided** - it is fast and cheap but the results are terrible, reading like old-style machine translated subtitles. Older models such as **gpt-4o** are still good options for as long as OpenAI makes them available.
+For **Open AI** the **gpt-5-mini** model is probably the best current choice as of writing. It is is smart enough to handle context and instructions well (e.g. using provided names consistently), is good with a lot of languages and supports large batches size (100+ lines for average movie dialogue).
 
-For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed. Claude is good but translation isn't its strongest point.
+The full size **gpt-5** model is very slow, which probably means it wastes a lot of tokens over-thinking and will be expensive. **gpt-5-nano** should be **avoided** - it is fast and cheap but the results are terrible, reading like old-style machine translated subtitles. 
+
+Older models such as **gpt-4o** are still good options for as long as OpenAI makes them available.
+
+For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
 
 For **DeepSeek** the **chat** model works well. The **reasoner** model may be able to handle poor source material better (e.g. OCR errors), or may end up producing worse results as it tries to guess what might be happening from the dialogue. The API is quite unreliable at the moment, and **reasoner** requests are even more likely to fail than **chat** requests.
 
