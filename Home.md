@@ -70,13 +70,11 @@ However Google's Gemini 2.0 Flash tends to produce the best translations in my e
 **Bedrock** and **Azure** are not recommended for most users because the setup process is complicated, being tailored to professional users. They do provide access to certain models that are not available from more user-focused APIs, so if you are familiar with AWS or Azure they may be worth a try.
 
 ## Which model should I use?
-For **Open AI** the **gpt-4o** model is probably the best choice as of writing, as it is is smart enough to handle context and instructions well (e.g. using provided names consistently), is good with a lot of languages and supports large batches size (100+ lines for average movie dialogue).
+**Google Gemini** is probably the best option for most users - the **Gemini 2.5 Flash** model provides very good results at high speed and low cost, and can handle very large batch sizes (150 lines or more). Models listed as Preview are often completely free to use (there doesn't appear to be an official policy on that though). Given that 2.5 Flash does so well it is not clear there is any reason to use any of the larger or older Gemini models.
 
-It's not the cheapest, but the prices are quite reasonable for its capabilities. **gpt-4o mini** is cheaper and probably good enough for simple translations from common language pairs, but it is definitely less capable of tracking context, e.g. deducing who is speaking a given line.
+For **Open AI** the **gpt-5-mini** model is probably the best current choice as of writing. It is is smart enough to handle context and instructions well (e.g. using provided names consistently), is good with a lot of languages and supports large batches size (100+ lines for average movie dialogue). The full size **gpt-5** model is very slow, which probably means it wastes a lot of tokens over-thinking and will be expensive. **gpt-5-nano** should be **avoided** - it is fast and cheap but the results are terrible, reading like old-style machine translated subtitles. Older models such as **gpt-4o** are still good options for as long as OpenAI makes them available.
 
-For **Google Gemini** the **Gemini 2.0 Flash** model provides very good results at high speed and low cost, so it is not clear there is any reason to use any of the larger or older models.
-
-For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
+For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed. Claude is good but translation isn't its strongest point.
 
 For **DeepSeek** the **chat** model works well. The **reasoner** model may be able to handle poor source material better (e.g. OCR errors), or may end up producing worse results as it tries to guess what might be happening from the dialogue. The API is quite unreliable at the moment, and **reasoner** requests are even more likely to fail than **chat** requests.
 
@@ -124,7 +122,7 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-4o : 100+ lines (upper limit unknown)
 * gemini 1.0 pro : 50-60 lines
 * gemini 1.5 flash: 90+ lines (upper limit unknown)
-* gemini-2.0-flash: 150+ lines (upper limit unknown)
+* gemini-2.5-flash: 150+ lines (upper limit unknown)
 * claude haiku : currently unknown, please share your findings!
 * deepseek-chat : ~100 lines
 * deepseek-reasoner : usually fails on batches larger than around 30 lines, but this seems to be more about the servers than the model
