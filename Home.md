@@ -2,7 +2,9 @@ Welcome to the gpt-subtrans wiki!
 
 # How to use gpt-subtrans
 
-The easiest and most flexible way to use **gpt-subtrans** is with the GUI, [[gui-subtrans | gui]]. See the readme for installation and setup instructions.
+The easiest and most flexible way to use **GPT-Subtrans** is with the GUI, [[gui-subtrans | gui]]. See the readme for installation and setup instructions.
+
+The second easiest and most flexible way is to use the command line application **llm-subtrans** with OpenRouter as the provider. See the readme for usage instructions.
 
 ## How does it work?
 
@@ -10,7 +12,7 @@ The easiest and most flexible way to use **gpt-subtrans** is with the GUI, [[gui
 
 It then attempts to extract the translated lines from the response and map them to the source lines. Basic validation is applied to the translation to check for some of the errors AI tends to introduce, and if any are found a reply is sent noting the issues and asking it to try again. The AI is usually able to correct its mistakes when they are pointed out.
 
-Each batch is treated as a new conversation, with some details condensed from preceding batches to try to help the AI understand the context of the lines it is translating. Additional context for the translation can be provided via project options, e.g. a short synopsis of the film and names of major characters.
+Each batch is treated as a new conversation, with some condensed details from preceding batches to try to help the AI understand the context of the lines it is translating. Additional context for the translation can be provided via project options, e.g. a short synopsis of the film and names of major characters.
 
 Requests are constructed from the file `instructions.txt` (unless overridden), and have been tweaked to minimise the chances of the AI desyncing or going off the rails and inventing its own plot. The prompts use an xml-like syntax that helps the AI understand the request and provide a structured response.
 
@@ -20,21 +22,19 @@ Modern LLMs are able to follow context across a scene, which marks a significant
 
 Since the AI does not actually watch the video it is wholly reliant on the quality of the source subtitles, and will still make mistakes such as misunderstanding who is speaking a particular line, or misinterpret a remark that needs visual context to be understood.
 
-Some simple post-processing can be enabled in GPT-Subtrans to help ensure the translations are usable, but I recommend passing the output through [Subtitle Edit](https://www.nikse.dk/subtitleedit)'s "Fix Common Errors" function for a more thorough treatment.
+Some post-processing options can be enabled in GPT-Subtrans to help improve the quality of the translations, but I recommend passing the output through [Subtitle Edit](https://www.nikse.dk/subtitleedit)'s "Fix Common Errors" function for a more thorough treatment.
 
 ## How long does it take?
 
-The answer is definitely "it depends". Firstly, if you are using a free trial account then requests are probably severely rate limited. Each batch of subtitles is one request, as are any retranslations or retries, so it could take multiple hours to translate a full movie.
+The answer is definitely "it depends". Firstly, if you are using a free trial account then requests are probably severely rate limited. Each batch of subtitles is one request, as are any retranslations or retries, so it could potentially take multiple hours to translate a full movie.
 
-Paid OpenAI accounts are much less restricted, though for the first 48 hours after signing up the rate limit is still somewhat restricted (after that there is still a limit, but you are very unlikely to hit it with gpt-subtrans). 
+Paid accounts are much less restricted, though there may be a moderate rate limit on new accounts. 
 
-Gemini 2.x Flash runs blindingly fast, and can translate an entire movie in a minute or less. You may want to set a rate limit to remain in the free tier.
+Beyond that it depends on the model, e.g. Gemini 2.x Flash runs blindingly fast and can translate an entire movie in under a minute - you may actually want to set a rate limit in the settings to remain in the "free usage" regime.
 
-Claude Haiku runs fast but can hit API rate limits quickly.
+The translation time can vary considerably depending on the size of a request. Requests to translate larger batches take exponentially longer to process, but fewer requests are required to process an entire file so there is a "sweet spot" but no easy way to predict what it is. Additionally, larger batches are more likely to encounter errors that require the entire batch to be retried, at least doubling the processing time. Experimenting with different batch sizes is encouraged to find settings that work well for your use case.
 
-The translation time can vary considerably depending on the size of a request. Requests to translate larger batches take exponentially longer to process, but fewer requests are required to process an entire file so there is a "sweet spot" but no easy way to predict what it is. Additionally, larger batches are more likely to encounter errors that require the request to be tried again, at least doubling the processing time. Experimenting with different batch sizes is encouraged to find settings that work well for your use case.
-
-Whilst batches in a scene are always processed sequentially, multiple scenes can be processed in parallel (this can currently only be done in the GUI). This dramatically decreases the total processing time, often being bound only by the length of the longest scene. This should not be attempted if you are on a rate-limited trial plan.
+Whilst batches in a scene are always processed sequentially, multiple scenes can be processed in parallel (only in the GUI). This dramatically decreases the total processing time, often being bound only by the length of the longest scene. This may affect the quality of the translation though, as summaries for previous scenes may not be available.
 
 ## How much does it cost?
 Cost depends on:
@@ -44,33 +44,40 @@ Cost depends on:
 * How many batch requests?
 * How many retries are needed?
 
-Gemini 2.5 Flash is very cheap, potentially completely free. DeepSeek is extremely cheap, possibly costing under $0.01 for a movie, or up to $0.10 using **deepseek-reasoner**
+Translating an average movie of up to 1,000 lines of dialogue with **Gemini 2.x Flash** is very cheap, generally under $0.10 for a movie and potentially completely free.
+**OpenRouter** provide a number of completely free models, e.g. `qwen/qwen3-235b-a22b:free`. The downside is that they tend to be slow.
+**DeepSeek** is extremely cheap, possibly costing under $0.01 for a movie, or up to $0.10 using **deepseek-reasoner**
+**gpt-4o** normally costs less than $0.20. **gpt-4o-mini** is cheaper still.
 
-Translating an average movie of up to 1,000 lines of dialogue with **gpt-4o** normally costs less than $0.20. **gpt-4o-mini** is even cheaper.
+All these models are very capable, so there is little reason to use a more expensive model.
 
 You can use the [LLM Pricing Calculator](https://www.helicone.ai/llm-cost) to get a rough idea of cost, assuming something like 100,000 input and 100,000 output tokens to translate a full length movie with a lot of dialogue. 
 
 ## Is it safe?
 
-All subtitles need to be sent to the translation provider's servers for processing, so don't use the app to translate anything you wouldn't want to be used in future training data for their models.
+All subtitles need to be sent to the translation provider's servers for processing, so don't use the app to translate anything you wouldn't want to be used in future training data for their models, though most providers do not train on data from API requests.
 
 I can make no guarantees about the accuracy or suitability of the translations produced, and I can't guarantee that the app won't do something catastrophically stupid with your data so please make sure you have backups. This is not a commercial product and does not come with any sort of warranty or guarantees.
 
 ## Which provider should I use?
-The app was developed to interface with OpenAI's GPT models, so that is the most tested provider and is a good default choice.
+Google's Gemini 2.x Flash models tend to produce the best translations in my experience, and is smart enough to follow instructions and handle poor quality source material well (e.g. subtitles transcribed with Whisper). It is also cheap and very fast, so it is my default choice.
 
-However Google's Gemini 2.x Flash tends to produce the best translations in my experience, and handles poor quality source material well (e.g. subtitles transcribed with Whisper). Given the high speed and low cost, it is my default choice.
+The app was developed to work with **OpenAI**'s GPT models, so that is the most tested provider and generally a good option - though I think Gemini has taken the lead since the 2.0 release, and GPT-5 has yet to convince me otherwise.
 
-**DeepSeek** is especially good with Chinese-English translations (it seems to understand more idioms), and **deepseek-reasoner** is currently unique in returning the thought process about how to translate the text (though this is more entertaining than useful).
+**OpenRouter** provide access to a wide range of models, with varying trade-offs between cost and speed. It's simple to set up and to try, and can potentially provide completely free translations, so it is easy to try a lot of different models to compare the results, and you may find that a free model is good enough for your needs.
 
-**Anthropic Claude Haiku** is a reasonable option if you have API credits for it, but it is outflanked by Gemini 2.x Flash on price, speed and quality.
+**DeepSeek** is especially good with Chinese-English translations (it seems to understand more idioms), and **deepseek-reasoner** returns the thought process that went into deciding how to translate them (this is more entertaining than useful).
+
+**Anthropic Claude Haiku** is a reasonable option if you have API credits going spare, but it is outflanked by Gemini 2.x Flash on price, speed and translation quality.
 
 **Mistral AI** doesn't have any obvious advantages in my tests.
 
-**Bedrock** and **Azure** are not recommended for most users because the setup process is complicated, being tailored to professional users. They do provide access to certain models that are not available from more user-focused APIs, so if you are familiar with AWS or Azure they may be worth a try.
+**Bedrock** and **Azure** are *not* recommended for most users because the setup process is complicated, being tailored to professional/corporate users. They do provide access to certain models that are not available from more user-focused APIs, so if you are familiar with AWS or Azure they may be worth a try.
+
+**Locally hosted models** can be interesting to experiment with, but the models that can run on consumer GPU's are probably too small to produce nuanced translations, and the process is likely to be more fraught with errors and frustrations than using a hosted model.
 
 ## Which model should I use?
-**Google Gemini** is probably the best option for most users - the **Gemini 2.5 Flash** model provides very good results at high speed and low cost, and can handle very large batch sizes (150 lines or more). Models listed as Preview are often completely free to use (there doesn't appear to be an official policy on that though). Given that 2.5 Flash does so well it is not clear there is any reason to use any of the larger or older Gemini models.
+**Google Gemini** is probably the best option for most users - the **Gemini 2.x Flash** models provide very good results at high speed and low cost, and can handle very large batch sizes (150 lines or more). Models listed as Preview are often free to use (there doesn't appear to be an official policy on it though). Given that 2.5 Flash does so well it is not clear there is any reason to use any of the larger or older Gemini models.
 
 For **Open AI** the **gpt-5-mini** model is probably the best current choice as of writing. It is is smart enough to handle context and instructions well (e.g. using provided names consistently), is good with a lot of languages and supports large batches size (100+ lines for average movie dialogue).
 
@@ -80,7 +87,7 @@ Older models such as **gpt-4o** are still good options for as long as OpenAI mak
 
 For **Anthropic Claude** the **Haiku** model does a good job at a much lower price than the larger **Sonnet** and **Opus** models, so those should probably be reserved for selective retranslation of batches where Haiku failed.
 
-For **DeepSeek** the **chat** model works well. The **reasoner** model may be able to handle poor source material better (e.g. OCR errors), or may end up producing worse results as it tries to guess what might be happening from the dialogue. The API is quite unreliable at the moment, and **reasoner** requests are even more likely to fail than **chat** requests.
+For **DeepSeek** the **chat** model works well. The **reasoner** model may be able to handle poor source material better (e.g. OCR errors), or may end up producing worse results as it tries to guess what might be happening from the dialogue and gets it wrong. The API can be unreliable, and **reasoner** requests often fail or time out.
 
 ## Instructions
 The instructions tell the AI what its task is and how it should approach the task. The instructions are sent as a `system` message. You've probably heard of prompt engineering - this is where it happens. 
@@ -126,12 +133,12 @@ It is important to set a maximum batch size that is suitable for the model. Ther
 * gpt-4o : 100+ lines (upper limit unknown)
 * gemini 1.0 pro : 50-60 lines
 * gemini 1.5 flash: 90+ lines (upper limit unknown)
-* gemini-2.5-flash: 150+ lines (upper limit unknown)
+* gemini-2.x-flash: 150+ lines (upper limit unknown)
 * claude haiku : currently unknown, please share your findings!
 * deepseek-chat : ~100 lines
 * deepseek-reasoner : usually fails on batches larger than around 30 lines, but this seems to be more about the servers than the model
 
-Keep in mind that if batches are too large for the model there is a higher chance of errors that require a retry, which is self-defeating.
+Keep in mind that if batches are too large for the model there is a higher chance of errors that require a retry, which is self-defeating. Generally though, newer models provide very large context windows and are smart enough not to mess up the response, so around 100 lines is generally safe.
 
 ### Minimum batch size
 This is less important as batches over the maximum size are divided at the longest gap to encourage coherence, but specifying a minimum size may prevent an excessive number of small batches if the source has sections of sparse dialogue. Around 8-10 lines is probably a good balance.
