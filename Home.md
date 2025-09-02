@@ -26,11 +26,9 @@ Some post-processing options can be enabled in GPT-Subtrans to help improve the 
 
 ## How long does it take?
 
-The answer is definitely "it depends". Firstly, if you are using a free trial account then requests are probably severely rate limited. Each batch of subtitles is one request, as are any retranslations or retries, so it could potentially take multiple hours to translate a full movie.
+It primarily depends on the model, e.g. Gemini 2.x Flash runs blindingly fast and can translate an entire movie in under a minute. Flash Lite is even faster - you may want to set a rate limit in the settings to remain in the "free usage" regime.
 
-Paid accounts are much less restricted, though there may be a moderate rate limit on new accounts. 
-
-Beyond that it depends on the model, e.g. Gemini 2.x Flash runs blindingly fast and can translate an entire movie in under a minute - you may actually want to set a rate limit in the settings to remain in the "free usage" regime.
+Note that if you are using a free model or trial account with any provider then requests are likely to be severely rate limited. Each batch of subtitles is one request, as are any retranslations or retries, so it could potentially take multiple hours to translate a full movie. Paid accounts are generally much less restricted, though there may be a moderate rate limit on new accounts.
 
 The translation time can vary considerably depending on the size of a request. Requests to translate larger batches take exponentially longer to process, but fewer requests are required to process an entire file so there is a "sweet spot" but no easy way to predict what it is. Additionally, larger batches are more likely to encounter errors that require the entire batch to be retried, at least doubling the processing time. Experimenting with different batch sizes is encouraged to find settings that work well for your use case.
 
@@ -44,10 +42,10 @@ Cost depends on:
 * How many batch requests?
 * How many retries are needed?
 
-Translating an average movie of up to 1,000 lines of dialogue with **Gemini 2.x Flash** is very cheap, generally under $0.10 for a movie and potentially completely free.
+Translating an average movie of up to 1,000 lines of dialogue with **Gemini 2.x Flash** is very cheap, generally under $0.10 for a movie and potentially completely free if you use a Preview model.
 **OpenRouter** provide a number of completely free models, e.g. `qwen/qwen3-235b-a22b:free`. The downside is that they tend to be slow.
 **DeepSeek** is extremely cheap, possibly costing under $0.01 for a movie, or up to $0.10 using **deepseek-reasoner**
-**gpt-4o** normally costs less than $0.20. **gpt-4o-mini** is cheaper still.
+**gpt-4o** normally costs less than $0.20. **gpt-5-mini** is cheaper still.
 
 All these models are very capable, so there is little reason to use a more expensive model.
 
